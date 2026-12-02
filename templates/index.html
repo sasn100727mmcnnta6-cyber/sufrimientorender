@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscripciones Deportivas</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #fff8e8;
+            color: #333333;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 330px;
+            overflow: hidden;
+            background: #e87524;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .banner-titulo {
+            position: absolute;
+            bottom: 35px;
+            left: 50px;
+            background: #ef8a22;
+            padding: 14px 20px;
+            border-left: 6px solid #ffd84d;
+            color: white;
+        }
+
+        .banner-titulo h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .panel {
+            background: white;
+            border: 2px solid #f1c86b;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .panel-titulo {
+            margin-top: 0;
+            color: #d95d18;
+            border-bottom: 2px solid #ffd84d;
+            padding-bottom: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 42px;
+            padding: 8px;
+            border: 1px solid #b9aa8a;
+            border-radius: 4px;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus {
+            border: 2px solid #ed7d25;
+            outline: none;
+        }
+
+        .acciones-formulario {
+            margin-top: 18px;
+            text-align: right;
+        }
+
+        button {
+            height: 42px;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 5px;
+            background: #ed7d25;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cc6118;
+        }
+
+        .separador {
+            margin: 30px 0;
+            border: none;
+            border-top: 2px solid #f3cf69;
+        }
+
+        .tabla-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #e87524;
+            color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #d7c59c;
+            padding: 9px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #fff6d6;
+        }
+
+        .btn-eliminar {
+            background: #f4c542;
+            color: #333333;
+        }
+
+        .btn-eliminar:hover {
+            background: #dda91f;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 18px;
+            background: #d85f1b;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 700px) {
+            .banner {
+                height: 240px;
+            }
+
+            .banner-titulo {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+            }
+
+            .banner-titulo h1 {
+                font-size: 28px;
+            }
+
+            .contenedor {
+                width: 94%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .acciones-formulario {
+                text-align: left;
+            }
+
+            .acciones-formulario button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="banner">
+        <img src="{{ url_for('static', filename='banner.jpg') }}" alt="Balones">
+        <div class="banner-titulo">
+            <h1>Inscripciones Deportivas</h1>
+        </div>
+    </header>
+header
+    <main class="contenedor">
+        <section class="panel">
+            <h2 class="panel-titulo">Registrar participante</h2>
+
+            <form action="/inscribir" method="POST">
+                <div class="form-grid">
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input id="nombre" type="text" name="nombre" placeholder="Nombre completo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="edad">Edad</label>
+                        <input id="edad" type="number" name="edad" min="1" placeholder="Edad" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono</label>
+                        <input id="telefono" type="tel" name="telefono" placeholder="Número de teléfono" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input id="correo" type="email" name="correo" placeholder="Dirección de correo electrónico" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="deporte">Deporte</label>
+                        <select id="deporte" name="deporte" required>
+                            <option value="">Seleccionar</option>
+                            <option value="Fútbol">Fútbol</option>
+                            <option value="Básquetbol">Básquetbol</option>
+                            <option value="Voleibol">Voleibol</option>
+                            <option value="Natación">Natación</option>
+                            <option value="Atletismo">Atletismo</option>
+                            <option value="Tenis">Tenis</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoría</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Seleccionar</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Infantil">Infantil</option>
+                            <option value="Juvenil">Juvenil</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-formulario">
+                    <button type="submit">Registrar participante</button>
+                </div>
+            </form>
+
+            <hr class="separador">
+
+            <h2 class="panel-titulo">Inscripciones registradas</h2>
+
+            <div class="tabla-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>Deporte</th>
+                            <th>Categoría</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for persona in inscripciones %}
+                        <tr>
+                            <td>{{ persona[0] }}</td>
+                            <td>{{ persona[1] }}</td>
+                            <td>{{ persona[2] }}</td>
+                            <td>{{ persona[3] }}</td>
+                            <td>{{ persona[4] }}</td>
+                            <td>{{ persona[5] }}</td>
+                            <td>{{ persona[6] }}</td>
+                            <td>
+                                <form action="/eliminar/{{ persona[0] }}" method="POST" onsubmit="return confirm('¿Deseas eliminar este registro?');">
+                                    <button type="submit" class="btn-eliminar">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8">No hay inscripciones registradas.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 NATALIA SANDOVAL SANCHEZ - TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+</body>
+</html>
